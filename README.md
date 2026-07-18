@@ -45,7 +45,7 @@ cd todo-backend
 
 ```bash
 python -m venv venv
-venv\Scripts\activate
+source venv\Scripts\activate
 
 ```
 
