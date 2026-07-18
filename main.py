@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from typing import List, Optional
 from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlmodel import Session, SQLModel, select
+from fastapi.middleware.cors import CORSMiddleware
 
 from database import engine, get_session
 from models import Task
@@ -16,6 +17,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="TODO API", lifespan=lifespan)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"], 
+    allow_credentials=True,
+    allow_methods=["*"], 
+    allow_headers=["*"],
+)
 
 @app.post("/tasks/", response_model=Task)
 def create_task(task: Task, session: Session = Depends(get_session)):
